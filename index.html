@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="hero" id="top">
@@ -38,7 +38,8 @@
     <h1><img src="img/logo.webp" alt="天空のXmas！ ―あの星を、こわしたら…！―" width="1300" height="286"></h1>
     <div id="cast">
       <div class="nights" id="nights"></div>
-      <p class="tap">名前を押すと、その人のTikTok LIVEへ</p>
+      <h2 class="who">出演者<small>押すと、その人のTikTokが開きます</small></h2>
+      <ul class="people" id="people" aria-label="出演者"></ul>
       <p class="count" id="count"></p>
     </div>
   </div>
@@ -83,6 +84,6 @@
 <nav class="dock" id="dock" aria-label="ページ内の移動">
   <a href="#cast">出演者</a><a href="#about">企画</a><a href="#gifts">ギフト</a>
 </nav>
-<script src="main.js"></script>
+<script src="main.js?v=6"></script>
 </body>
 </html>

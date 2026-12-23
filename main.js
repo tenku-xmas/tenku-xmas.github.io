@@ -42,16 +42,16 @@ let wide = 0; addEventListener('resize', () => { if (innerWidth !== wide) { wide
 const link = u => /^https:\/\/([\w-]+\.)*tiktok\.com\//.test(u);
 fetch('data/cast.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   for (const n of d.nights) {
-    const box = el('section'), h = el('h2'), when = el('span'), ul = el('ul');
+    const box = el('section'), h = el('h2'), when = el('span');
     when.append(el('b', '', n.day + '曜'), el('b', '', new Date(n.start).toLocaleTimeString('ja-JP', { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' })));
     h.append(el('strong', '', n.date.replace('月', '/').replace('日', '')), when);
-    for (const id of n.cast) {
-      const p = d.people[id], ok = link(p.url), a = el(ok ? 'a' : 'div'), li = el('li');
-      if (ok) a.href = p.url;
-      if (p.icon) a.append(Object.assign(el('img'), { src: p.icon, alt: '', width: 120, height: 120 }));
-      const who = el('span', '', p.name); if (ok) who.append(el('small', '', 'TikTok LIVE')); a.append(who); li.append(a); ul.append(li);
-    }
-    box.append(h, ul); $('nights').append(box);
+    box.append(h, el('p', '', n.story)); $('nights').append(box);
+  }
+  for (const p of Object.values(d.people)) {
+    const ok = link(p.url), a = el(ok ? 'a' : 'div'), li = el('li'), who = el('span', '', p.name);
+    if (ok) { a.href = p.url; who.append(el('small', '', 'TikTok')); }
+    if (p.icon) a.append(Object.assign(el('img'), { src: p.icon, alt: '', width: 120, height: 120 }));
+    a.append(who); li.append(a); $('people').append(li);
   }
   where();
   const tick = () => {
