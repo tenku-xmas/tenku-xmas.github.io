@@ -25,7 +25,7 @@ const paint = (t, dt) => {
   for (const b of bits) { b.vy += 330 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.w * dt; ax.save(); ax.translate(b.x, b.y); ax.rotate(b.r); ax.globalAlpha = Math.min(1, b.l * 1.8); ax.fillStyle = b.c; ax.beginPath(); ax.moveTo(0, -b.s); ax.lineTo(b.s * .8, b.s * .5); ax.lineTo(-b.s * .7, b.s * .6); ax.fill(); ax.restore(); }
 };
 // 星は、こわしても戻る
-const said = ['こわれて、戻った', '何度でも、戻る', 'こわしつづけたら…？'];
+const said = ['元に戻った！', '何度壊しても戻ります', '本番では何が起こる…？'];
 star.addEventListener('click', () => {
   if (star.classList.contains('gone')) return;
   const a = star.getBoundingClientRect(), h = air.getBoundingClientRect(), cx = a.x - h.x + a.width / 2, cy = a.y - h.y + a.height / 2;
@@ -95,7 +95,8 @@ const draw = () => {
 $('more').onclick = () => { open = true; draw(); };
 const load = () => fetch('data/gifts.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
   if (d.updated === stamp) return; stamp = d.updated; gifts = d.gifts; draw();
-  $('gnote').textContent = d.final ? '配信中に送ると、その人のゲームの中ですぐに起こります。' : '配信中に送ると、その人のゲームの中ですぐに起こります。いまは準備中の内容で、本番までに変わることがあります。';
+  const base = 'ギフトなしでも楽しめます。配信中にギフトを送ると、その配信の出演者のゲームで、下のようなことが起こります。';
+  $('gnote').textContent = d.final ? base : base + 'いまは準備中の内容で、本番までに変わることがあります。';
   $('gtime').textContent = `最終更新 ${new Date(d.updated).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`;
 }).catch(() => { if (!gifts.length) $('gnote').textContent = 'ギフト一覧を読みこめませんでした。ページを開き直してください。'; });
 load(); setInterval(() => document.hidden || load(), 60000);
