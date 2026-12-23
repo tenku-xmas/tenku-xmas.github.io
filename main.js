@@ -87,15 +87,18 @@ const draw = () => {
   const shown = gifts.filter(g => !pick || kindOf(g.key) === pick), part = !pick && !open && shown.length > few() ? sample(shown, few()) : shown;
   $('more').hidden = part.length === shown.length; $('more').textContent = `残り${shown.length - part.length}種類も見る`;
   $('list').replaceChildren(...part.map(g => {
-    const li = el('li'), i = el('img'), t = el('div', 't'), k = kindOf(g.key), c = el('div', 'c', g.coins ? g.coins.toLocaleString('ja-JP') : '無料');
-    Object.assign(i, { src: `img/gift/${encodeURIComponent(g.key)}.webp`, alt: '', width: 160, height: 160, loading: 'lazy' }); i.onerror = () => { i.onerror = null; i.src = 'img/gift/goldengift.webp'; };
-    if (g.coins) c.append(el('small', '', 'コイン')); t.append(el('span', `k ${k}`, names[k]), el('b', '', g.label), el('span', 'g', g.gift)); li.append(i, t, c); return li;
+    const li = el('li'), k = kindOf(g.key), t = el('div', 't'), name = el('span', 'g', g.gift), pic = (src, cls) => Object.assign(el('img', cls), { src, alt: '', width: 160, height: 160, loading: 'lazy' });
+    // 左はTikTokのギフト欄と同じ絵（img/tt/ギフト名.webp）、右はゲームで起きること
+    const from = pic(`img/tt/${encodeURIComponent(g.gift)}.webp`, 'from'), to = pic(`img/gift/${encodeURIComponent(g.key)}.webp`, 'to');
+    from.onerror = () => from.remove(); to.onerror = () => { to.onerror = null; to.src = 'img/gift/goldengift.webp'; };
+    name.append(el('b', '', g.coins ? g.coins.toLocaleString('ja-JP') + 'コイン' : '無料'));
+    t.append(name, el('strong', '', g.label), el('span', `k ${k}`, names[k])); li.append(from, t, to); return li;
   }));
 };
 $('more').onclick = () => { open = true; draw(); };
 const load = () => fetch('data/gifts.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
   if (d.updated === stamp) return; stamp = d.updated; gifts = d.gifts; draw();
-  const base = 'ギフトなしでも楽しめます。配信中にギフトを送ると、その配信の出演者のゲームで、下のようなことが起こります。';
+  const base = 'ギフトなしでも楽しめます。配信中にギフトを送ると、その配信の出演者のゲームで、下のようなことが起こります。左の絵は、TikTokのギフト欄に出る絵と同じです。';
   $('gnote').textContent = d.final ? base : base + 'いまは準備中の内容で、本番までに変わることがあります。';
   $('gtime').textContent = `最終更新 ${new Date(d.updated).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`;
 }).catch(() => { if (!gifts.length) $('gnote').textContent = 'ギフト一覧を読みこめませんでした。ページを開き直してください。'; });
