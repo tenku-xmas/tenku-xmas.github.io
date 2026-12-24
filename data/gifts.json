@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T06:36+09:00",
+ "updated": "2026-12-25T06:52+09:00",
  "final": false,
  "gifts": [
   {
@@ -17,7 +17,7 @@
   {
    "key": "snowball",
    "label": "顔に雪玉",
-   "gift": "びっくりした魚",
+   "gift": "野球",
    "coins": 1
   },
   {
@@ -28,14 +28,14 @@
   },
   {
    "key": "heartme",
-   "label": "ハートミーで銅ゴーレム",
+   "label": "ツリーに銅ゴーレムを飾る",
    "gift": "ハートミー",
    "coins": 1
   },
   {
    "key": "icicle",
    "label": "つららが3本落ちる",
-   "gift": "ニャオ",
+   "gift": "本気",
    "coins": 5
   },
   {
@@ -58,43 +58,49 @@
   },
   {
    "key": "frozen",
-   "label": "3秒こおらせる",
+   "label": "3秒凍らせる",
    "gift": "アイスバー",
    "coins": 10
   },
   {
    "key": "ornament",
-   "label": "ツリーに名前を飾る",
+   "label": "ツリーに可愛い装飾をする",
    "gift": "キャロルクッキー",
    "coins": 10
   },
   {
    "key": "mini",
-   "label": "ちびにする",
+   "label": "チビにする",
    "gift": "ローザ",
    "coins": 10
   },
   {
    "key": "killerbunny",
-   "label": "殺人ウサギを放つ",
+   "label": "殺人ウサギ",
    "gift": "ふっかちゃん",
+   "coins": 10
+  },
+  {
+   "key": "ginger",
+   "label": "ジンジャー敵兵を送る",
+   "gift": "ジャーニーパス",
+   "coins": 10
+  },
+  {
+   "key": "grinch",
+   "label": "アイテムを盗む妖精",
+   "gift": "うどん脳",
    "coins": 10
   },
   {
    "key": "giant",
    "label": "巨人にする",
-   "gift": "ねば〜る君",
-   "coins": 10
-  },
-  {
-   "key": "shuffle",
-   "label": "持ち物をシャッフル",
    "gift": "ブラボー！",
    "coins": 15
   },
   {
-   "key": "launch",
-   "label": "ロケットで打ち上げ",
+   "key": "shuffle",
+   "label": "持ち物をシャッフル",
    "gift": "歌詞メール",
    "coins": 15
   },
@@ -106,13 +112,13 @@
   },
   {
    "key": "skyname",
-   "label": "空に名前を打ち上げ",
+   "label": "空に名前付き花火を打ち上げる",
    "gift": "G.O.A.T.バスカー",
    "coins": 20
   },
   {
-   "key": "ginger",
-   "label": "ジンジャー兵を送る",
+   "key": "launch",
+   "label": "ロケットで打ち上げ",
    "gift": "ドーナッツ",
    "coins": 30
   },
@@ -130,14 +136,8 @@
   },
   {
    "key": "snowman",
-   "label": "味方の雪だるま",
+   "label": "味方の雪だるま兵",
    "gift": "歌うキノコ",
-   "coins": 99
-  },
-  {
-   "key": "grinch",
-   "label": "アイテムを盗む妖精",
-   "gift": "牛の誘拐",
    "coins": 99
   },
   {
@@ -190,8 +190,8 @@
   },
   {
    "key": "hotpotato",
-   "label": "爆弾プレゼント",
-   "gift": "ミシカ ベア",
+   "label": "爆弾押しつけゲーム発生",
+   "gift": "クラッカー",
    "coins": 100
   },
   {
@@ -208,7 +208,7 @@
   },
   {
    "key": "party",
-   "label": "島を飾り付け",
+   "label": "島を豪華に飾り付け",
    "gift": "ハート",
    "coins": 199
   },
@@ -232,13 +232,13 @@
   },
   {
    "key": "statue",
-   "label": "送った人の金の像",
-   "gift": "マネーガン",
-   "coins": 500
+   "label": "島に名前付き思い出の像を飾る",
+   "gift": "金の紙吹雪",
+   "coins": 1000
   },
   {
    "key": "gacha_rare",
-   "label": "武器ガチャ（レア）",
+   "label": "ランダム武器ガチャ",
    "gift": "銀河",
    "coins": 1000
   },
@@ -250,7 +250,7 @@
   },
   {
    "key": "gacha_ultra",
-   "label": "武器ガチャ（ウルトラ）",
+   "label": "確定で武器をGET",
    "gift": "リズミカルなクマ",
    "coins": 2999
   }
