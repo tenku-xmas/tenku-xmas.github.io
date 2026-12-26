@@ -98,7 +98,7 @@ const draw = () => {
 $('more').onclick = () => { open = true; draw(); };
 const load = () => fetch('data/gifts.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
   if (d.updated === stamp) return; stamp = d.updated; gifts = d.gifts; draw();
-  const base = 'ギフトなしでも楽しめます。配信中にギフトを送ると、その配信の出演者のゲームで、下のようなことが起こります。左の絵は、TikTokのギフト欄に出る絵と同じです。';
+  const base = 'ギフトなしでも楽しめます。配信中にギフトを送ると、その配信の出演者のゲームで、下のようなことが起こります。左の絵は、TikTokのギフト欄に出る絵と同じです。一覧にないギフトでも、コイン数の近い演出が出ます。思い出の像、島の飾り付け、ミニボス戦、雪合戦は、出演者が島に戻ってから始まることがあります。';
   $('gnote').textContent = d.final ? base : base + 'いまは準備中の内容で、本番までに変わることがあります。';
   $('gtime').textContent = `最終更新 ${new Date(d.updated).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`;
 }).catch(() => { if (!gifts.length) $('gnote').textContent = 'ギフト一覧を読みこめませんでした。ページを開き直してください。'; });
